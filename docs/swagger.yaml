@@ -1,0 +1,82 @@
+basePath: /
+definitions:
+  api.GET_Response:
+    properties:
+      original_url:
+        type: string
+    type: object
+  api.POST_Request:
+    properties:
+      url:
+        type: string
+    type: object
+  api.POST_Response:
+    properties:
+      short_id:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Simple URL shortener service
+  title: URL Shortener API
+  version: "1.0"
+paths:
+  /{shortID}:
+    get:
+      description: Redirect to page by original URL based on shortID or show failur
+        message for user
+      parameters:
+      - description: Short ID
+        in: path
+        name: shortID
+        required: true
+        type: string
+      responses:
+        "404":
+          description: Not Found
+          schema:
+            type: string
+      summary: Redirect to page by original URL based on shortID
+  /api/CreateShorten:
+    post:
+      consumes:
+      - application/json
+      description: Generates a 10-symbol short ID and return it
+      parameters:
+      - description: URL
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/api.POST_Request'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.POST_Response'
+      summary: Create short URL based on original URL you provid
+  /api/GetOriginal/{shortID}:
+    get:
+      description: Return an original URL based on prodided short URL
+      parameters:
+      - description: Short ID
+        in: path
+        name: shortID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.GET_Response'
+        "404":
+          description: Not Found
+          schema:
+            type: string
+      summary: Return an original URL based on prodided short URL
+swagger: "2.0"

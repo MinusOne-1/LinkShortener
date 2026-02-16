@@ -1,0 +1,38 @@
+version: '3.9'
+
+services:
+  app:
+    build: .
+    container_name: url-shortener
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: 8080
+      FILE_PATH: data.json
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: psw
+      DB_NAME: LinkShortenerDB
+      ALLOWED_SYMBOLS: abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_
+      ID_LENGTH: 10
+      CREATE_DB_FILEPATH: ./CreateDB.sql
+      CREATE_TABLE_FILEPATH: ./CreateLinksTable.sql
+      STORAGE_TYPE: file
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16
+    container_name: postgres-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: psw
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

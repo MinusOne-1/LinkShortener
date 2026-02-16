@@ -1,0 +1,125 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Simple URL shortener service",
+        "title": "URL Shortener API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "localhost:8080",
+    "basePath": "/",
+    "paths": {
+        "/api/CreateShorten": {
+            "post": {
+                "description": "Generates a 10-symbol short ID and return it",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "summary": "Create short URL based on original URL you provid",
+                "parameters": [
+                    {
+                        "description": "URL",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/api.POST_Request"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.POST_Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/GetOriginal/{shortID}": {
+            "get": {
+                "description": "Return an original URL based on prodided short URL",
+                "produces": [
+                    "application/json"
+                ],
+                "summary": "Return an original URL based on prodided short URL",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Short ID",
+                        "name": "shortID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.GET_Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "/{shortID}": {
+            "get": {
+                "description": "Redirect to page by original URL based on shortID or show failur message for user",
+                "summary": "Redirect to page by original URL based on shortID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Short ID",
+                        "name": "shortID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "api.GET_Response": {
+            "type": "object",
+            "properties": {
+                "original_url": {
+                    "type": "string"
+                }
+            }
+        },
+        "api.POST_Request": {
+            "type": "object",
+            "properties": {
+                "url": {
+                    "type": "string"
+                }
+            }
+        },
+        "api.POST_Response": {
+            "type": "object",
+            "properties": {
+                "short_id": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}
