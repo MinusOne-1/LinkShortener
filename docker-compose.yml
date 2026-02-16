@@ -18,7 +18,7 @@ services:
       ID_LENGTH: 10
       CREATE_DB_FILEPATH: ./CreateDB.sql
       CREATE_TABLE_FILEPATH: ./CreateLinksTable.sql
-      STORAGE_TYPE: file
+      STORAGE_TYPE: postgres
     depends_on:
       - postgres
 
